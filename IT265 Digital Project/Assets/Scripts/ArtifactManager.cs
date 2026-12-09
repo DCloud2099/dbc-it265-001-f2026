@@ -41,8 +41,7 @@ public class ArtifactManager : MonoBehaviour
         // The artifact has not been picked up yet.
         if (currentOwner == null)
         {
-            if (isFinalStep &&
-                player.CurrentSpace == startingSpace)
+            if (player.CurrentSpace == startingSpace)
             {
                 TransferArtifact(player);
             }

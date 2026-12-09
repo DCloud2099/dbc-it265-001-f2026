@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
 
     private bool turnInProgress = false;
 
+    public int CurrentPlayer => currentPlayer;
+
     void Start()
     {
         Debug.Log("Round " + currentRound + " has started!");
