@@ -40,7 +40,7 @@ public class PlayerUI : MonoBehaviour
 
         // Determine whether it is this player's turn.
         bool isCurrentTurn =
-            gameManager.CurrentPlayer == playerIndex;
+            gameManager.InitialRollComplete && gameManager.CurrentPlayer == playerIndex;
 
         // Update the turn indicator.
         if (isCurrentTurn)

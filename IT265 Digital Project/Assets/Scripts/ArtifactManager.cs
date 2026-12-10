@@ -6,23 +6,30 @@ public class ArtifactManager : MonoBehaviour
     public Transform artifact;
     public Transform[] spaces;
 
-    public int startingSpace = 14;
-
     public Vector3 groundOffset =
         new Vector3(0f, 0.3f, 0f);
 
     public Vector3 carriedOffset =
         new Vector3(0f, 0.5f, 0f);
 
+    public int roundsBeforeDrop = 3;
+
+    private int artifactSpace = -1;
+    private bool artifactPlaced = false;
+
     private PlayerMovement currentOwner = null;
+
+    private PlayerMovement lastRoundOwner = null;
+    private int consecutiveRounds = 0;
 
     public PlayerMovement CurrentOwner => currentOwner;
 
+    public int ConsecutiveRounds => consecutiveRounds;
+
     void Start()
     {
-        // Place the unclaimed artifact on the board.
-        artifact.position =
-            spaces[startingSpace].position + groundOffset;
+        // Hide the artifact until the initial dice roll.
+        artifact.gameObject.SetActive(false);
     }
 
     void LateUpdate()
@@ -35,19 +42,40 @@ public class ArtifactManager : MonoBehaviour
         }
     }
 
+    public void PlaceArtifact(int spaceIndex)
+    {
+        artifactSpace = spaceIndex;
+
+        currentOwner = null;
+
+        artifact.position =
+            spaces[artifactSpace].position + groundOffset;
+
+        artifact.gameObject.SetActive(true);
+
+        artifactPlaced = true;
+
+        Debug.Log("Artifact placed on space " + artifactSpace);
+    }
+
     public void CheckArtifact(PlayerMovement player,
                               bool isFinalStep)
     {
-        // The artifact has not been picked up yet.
+        if (!artifactPlaced)
+        {
+            return;
+        }
+
+        // Pick up an unclaimed artifact.
         if (currentOwner == null)
         {
-            if (player.CurrentSpace == startingSpace)
+            if (player.CurrentSpace == artifactSpace)
             {
                 TransferArtifact(player);
             }
         }
 
-        // The artifact belongs to another player.
+        // Steal the artifact from another player.
         else if (currentOwner != player)
         {
             if (player.CurrentSpace == currentOwner.CurrentSpace)
@@ -61,14 +89,14 @@ public class ArtifactManager : MonoBehaviour
     {
         if (currentOwner == null)
         {
-            Debug.Log(newOwner.gameObject.name
-                      + " picked up the artifact!");
+            Debug.Log(newOwner.gameObject.name +
+                      " picked up the artifact!");
         }
         else
         {
-            Debug.Log(newOwner.gameObject.name
-                      + " stole the artifact from "
-                      + currentOwner.gameObject.name + "!");
+            Debug.Log(newOwner.gameObject.name +
+                      " stole the artifact from " +
+                      currentOwner.gameObject.name + "!");
         }
 
         currentOwner = newOwner;
@@ -79,13 +107,57 @@ public class ArtifactManager : MonoBehaviour
 
     public void AwardRoundPoint()
     {
-        if (currentOwner != null)
+        if (currentOwner == null)
         {
-            currentOwner.AddPoint();
+            consecutiveRounds = 0;
+            lastRoundOwner = null;
+
+            Debug.Log("Nobody owns the artifact. No point awarded.");
+
+            return;
+        }
+
+        // Award the current owner one point.
+        currentOwner.AddPoint();
+
+        // Track consecutive rounds.
+        if (currentOwner == lastRoundOwner)
+        {
+            consecutiveRounds++;
         }
         else
         {
-            Debug.Log("Nobody owns the artifact. No point awarded.");
+            consecutiveRounds = 1;
+            lastRoundOwner = currentOwner;
         }
+
+        Debug.Log(currentOwner.gameObject.name +
+                  " has scored for " + consecutiveRounds +
+                  " consecutive round(s).");
+
+        // Force the player to drop the artifact.
+        if (consecutiveRounds >= roundsBeforeDrop)
+        {
+            DropArtifact();
+        }
+    }
+
+    void DropArtifact()
+    {
+        if (currentOwner == null)
+        {
+            return;
+        }
+
+        int dropSpace = currentOwner.CurrentSpace;
+
+        Debug.Log(currentOwner.gameObject.name +
+                  " dropped the artifact on space " +
+                  dropSpace);
+
+        PlaceArtifact(dropSpace);
+
+        consecutiveRounds = 0;
+        lastRoundOwner = null;
     }
 }

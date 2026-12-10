@@ -11,13 +11,14 @@ public class GameManager : MonoBehaviour
     private int currentRound = 1;
 
     private bool turnInProgress = false;
+    private bool initialRollComplete = false;
 
     public int CurrentPlayer => currentPlayer;
+    public bool InitialRollComplete => initialRollComplete;
 
     void Start()
     {
-        Debug.Log("Round " + currentRound + " has started!");
-        Debug.Log("Player 1's turn!");
+        Debug.Log("Roll the dice to determine the artifact's location!");
     }
 
     public void RollDice()
@@ -27,6 +28,24 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // First roll determines the artifact's location.
+        if (!initialRollComplete)
+        {
+            int artifactRoll = Random.Range(1, 13);
+
+            Debug.Log("Initial artifact roll: " + artifactRoll);
+
+            artifactManager.PlaceArtifact(artifactRoll);
+
+            initialRollComplete = true;
+
+            Debug.Log("Round " + currentRound + " has started!");
+            Debug.Log("Player 1's turn!");
+
+            return;
+        }
+
+        // All subsequent rolls are normal player turns.
         StartCoroutine(PlayTurn());
     }
 

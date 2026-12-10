@@ -2950,9 +2950,9 @@ MonoBehaviour:
   - {fileID: 864141956}
   - {fileID: 1618552177}
   - {fileID: 1558958179}
-  startingSpace: 7
   groundOffset: {x: 0, y: 0.3, z: 0}
   carriedOffset: {x: 0, y: 0.5, z: 0}
+  roundsBeforeDrop: 3
 --- !u!4 &1453413240
 Transform:
   m_ObjectHideFlags: 0
