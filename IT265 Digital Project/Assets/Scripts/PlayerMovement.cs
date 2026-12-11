@@ -5,6 +5,8 @@ public class PlayerMovement : MonoBehaviour
 {
     public Transform[] spaces;
 
+    public TeleportUI teleportUI;
+
     public float moveSpeed = 3f;
     public Vector3 positionOffset = new Vector3(0f, 0.5f, 0f);
 
@@ -64,10 +66,83 @@ public class PlayerMovement : MonoBehaviour
             bool isFinalStep = (i == steps - 1);
 
             SpaceReached?.Invoke(this, isFinalStep);
+
+            TeleportSpace teleportSpace =
+                spaces[currentSpace].GetComponent<TeleportSpace>();
+
+            if (teleportSpace != null)
+            {
+                int remainingMoves = steps - i - 1;
+
+                yield return HandleTeleport(
+                    teleportSpace,
+                    remainingMoves
+                );
+            }
         }
 
         isMoving = false;
     }
+    
+    IEnumerator HandleTeleport(TeleportSpace teleportSpace,
+                            int remainingMoves)
+    {
+        int destination = teleportSpace.destinationSpace;
+
+        // Make sure the destination is valid.
+        if (destination < 0 ||
+            destination >= spaces.Length ||
+            destination == currentSpace)
+        {
+            Debug.LogWarning("Invalid teleport destination.");
+            yield break;
+        }
+
+        if (teleportUI == null)
+        {
+            Debug.LogWarning("Teleport UI has not been assigned.");
+            yield break;
+        }
+
+        Debug.Log(gameObject.name +
+                " encountered a teleportation space!");
+
+        // Display the teleportation prompt.
+        teleportUI.ShowPrompt(
+            this,
+            destination,
+            remainingMoves
+        );
+
+        // Pause until the player chooses Yes or No.
+        yield return new WaitUntil(
+            () => teleportUI.DecisionMade
+        );
+
+        if (teleportUI.TeleportAccepted)
+        {
+            // Update the player's logical board position.
+            currentSpace = destination;
+
+            // Update the player's physical position.
+            transform.position = GetSpacePosition(currentSpace);
+
+            Debug.Log(gameObject.name +
+                    " teleported to space " + currentSpace);
+
+            // Check for artifact interactions at the destination.
+            SpaceReached?.Invoke(this, remainingMoves == 0);
+        }
+        else
+        {
+            Debug.Log(gameObject.name +
+                    " declined teleportation.");
+        }
+
+        Debug.Log(gameObject.name + " has " +
+                remainingMoves + " moves remaining.");
+    }
+
 
     public void AddPoint()
     {
