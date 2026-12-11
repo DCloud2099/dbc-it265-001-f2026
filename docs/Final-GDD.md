@@ -31,17 +31,18 @@ What is the basic look and feel of the game?  What is the visual style?
 > A player must be in possession of the artifact in order to score a point when the turn ends. A turn ends when all players have moved. Items can assist in this regard. The more points a player has, the closer they are to winning. The more items a player has, the more chances they have of sabotaging other players or benefiting themselves.
 
 #### Mission/challenge Structure
-> As stated previously, a player's mission is to be in possession of the artifact in order to score points. However, if a player scores three points in a row, then at the end of the third turn they drop the artifact and leave it when they move again. If before then they are passed by another player, then the artifact is stolen from them. 
+> The mission of each player is to gain the required amount of points in order to win the game before the other players do. However, the other players will have the opportunity to sabotage your efforts through various methods during the game. Conversely, there will be moments during the game where you will be able to do the same to them. The challenge will be to find a balance between keeping the ability to score points while preventing the other players from sabotaging you in turn. 
 
 #### Puzzle Structure
+> The board is shaped like a cross, with a total of 28 spaces that form a looping path for the players to traverse. Some spaces are normal and have no effect on the player. Some spaces are special in that they cause events to happen. These events either benefit or hinder the one that lands on them, or have the effect occur for every other player instead. They may also grant an item to the player that lands on them. 
 
 #### Objectives
-
 What are the objectives of the game?
+> The main objective of the player is to win the game. A player can only win the game if they accrue the required amount of points. These points can only be earned by holding the artifact by the end of a turn. Alternatively, points can be earned through alternative means, of which can be achieved through special spaces or items. 
 
 #### Play Flow
-
 How does the game flow for the game player?
+> 
 
 ### Mechanics
 
