@@ -123,6 +123,24 @@ public class PlayerMovement : MonoBehaviour
                   + Score + " point(s).");
     }
 
+    public void RemovePoint()
+    {
+        if (Score > 0)
+        {
+            Score--;
+
+            Debug.Log(gameObject.name + " lost 1 point!");
+
+            Debug.Log(gameObject.name + " now has "
+                    + Score + " point(s).");
+        }
+        else
+        {
+            Debug.Log(gameObject.name +
+                    " has no points to lose!");
+        }
+    }
+
     [ContextMenu("Move One Space")]
     public void TestMovement()
     {
