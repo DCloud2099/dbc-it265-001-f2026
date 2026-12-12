@@ -327,7 +327,6 @@ MonoBehaviour:
   - {fileID: 864141956}
   - {fileID: 1618552177}
   - {fileID: 1558958179}
-  teleportUI: {fileID: 1745933141}
   moveSpeed: 3
   positionOffset: {x: 0, y: -0.5, z: 0}
 --- !u!135 &132429552
@@ -1196,7 +1195,6 @@ MonoBehaviour:
   - {fileID: 864141956}
   - {fileID: 1618552177}
   - {fileID: 1558958179}
-  teleportUI: {fileID: 1745933141}
   moveSpeed: 3
   positionOffset: {x: -0.5, y: 0, z: 0}
 --- !u!135 &192240917
@@ -3118,6 +3116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportSpace
   destinationSpace: 24
+  teleportUI: {fileID: 1745933141}
 --- !u!1 &1055675081
 GameObject:
   m_ObjectHideFlags: 0
@@ -3797,7 +3796,6 @@ MonoBehaviour:
   - {fileID: 864141956}
   - {fileID: 1618552177}
   - {fileID: 1558958179}
-  teleportUI: {fileID: 1745933141}
   moveSpeed: 3
   positionOffset: {x: 0, y: 0.5, z: 0}
 --- !u!1 &1275712450 stripped
@@ -4017,6 +4015,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportSpace
   destinationSpace: 4
+  teleportUI: {fileID: 1745933141}
 --- !u!1 &1441718697
 GameObject:
   m_ObjectHideFlags: 0
@@ -4716,6 +4715,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportSpace
   destinationSpace: 10
+  teleportUI: {fileID: 1745933141}
 --- !u!1 &1697870938
 GameObject:
   m_ObjectHideFlags: 0
@@ -5153,7 +5153,6 @@ MonoBehaviour:
   - {fileID: 864141956}
   - {fileID: 1618552177}
   - {fileID: 1558958179}
-  teleportUI: {fileID: 1745933141}
   moveSpeed: 3
   positionOffset: {x: 0.5, y: 0, z: 0}
 --- !u!135 &1742250854
@@ -5846,6 +5845,10 @@ PrefabInstance:
       propertyPath: m_LayerOverridePriority
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7418831592016759313, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      propertyPath: teleportUI
+      value: 
+      objectReference: {fileID: 1745933141}
     - target: {fileID: 7418831592016759313, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       propertyPath: destinationSpace
       value: 18
