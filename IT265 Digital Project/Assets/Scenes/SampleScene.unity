@@ -3115,6 +3115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29430f7162a7c564fb2c8d8baa5c8218, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportSpace
+  onlyOnLanding: 0
   destinationSpace: 24
   teleportUI: {fileID: 1745933141}
 --- !u!1 &1055675081
@@ -4014,6 +4015,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29430f7162a7c564fb2c8d8baa5c8218, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportSpace
+  onlyOnLanding: 0
   destinationSpace: 4
   teleportUI: {fileID: 1745933141}
 --- !u!1 &1441718697
@@ -4714,6 +4716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29430f7162a7c564fb2c8d8baa5c8218, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportSpace
+  onlyOnLanding: 0
   destinationSpace: 10
   teleportUI: {fileID: 1745933141}
 --- !u!1 &1697870938
@@ -5849,6 +5852,10 @@ PrefabInstance:
       propertyPath: teleportUI
       value: 
       objectReference: {fileID: 1745933141}
+    - target: {fileID: 7418831592016759313, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      propertyPath: onlyOnLanding
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7418831592016759313, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       propertyPath: destinationSpace
       value: 18

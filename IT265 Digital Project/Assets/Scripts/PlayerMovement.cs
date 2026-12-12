@@ -71,13 +71,13 @@ public class PlayerMovement : MonoBehaviour
 
             // Check for any type of special space.
             SpecialSpace specialSpace =
-                spaces[currentSpace]
-                .GetComponent<SpecialSpace>();
+                spaces[currentSpace].GetComponent<SpecialSpace>();
 
-            if (specialSpace != null)
+            int remainingMoves = steps - i - 1;
+
+            if (specialSpace != null &&
+                specialSpace.CanActivate(remainingMoves))
             {
-                int remainingMoves = steps - i - 1;
-
                 yield return specialSpace.Activate(
                     this,
                     remainingMoves
