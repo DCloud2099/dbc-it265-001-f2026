@@ -18,6 +18,9 @@ public class PlayerMovement : MonoBehaviour
     public bool IsMoving => isMoving;
     public int CurrentSpace => currentSpace;
 
+    private int movementDirection = 1; // 1 for forward, -1 for backward
+    private bool reverseNextTurn = false;
+
     public int Score { get; private set; } = 0;
 
     public event Action<PlayerMovement, bool> SpaceReached;
@@ -39,10 +42,23 @@ public class PlayerMovement : MonoBehaviour
     {
         isMoving = true;
 
+        // Determine the starting movement direction.
+        movementDirection = reverseNextTurn ? -1 : 1;
+
+        if (reverseNextTurn)
+        {
+            Debug.Log(gameObject.name +
+                    " is moving backwards this turn!");
+        }
+
+        // Consume the saved reversal effect.
+        reverseNextTurn = false;
+
         for (int i = 0; i < steps; i++)
         {
             int nextSpace =
-                (currentSpace + 1) % spaces.Length;
+                (currentSpace + movementDirection + spaces.Length)
+                % spaces.Length;
 
             Vector3 targetPosition =
                 GetSpacePosition(nextSpace);
@@ -68,24 +84,65 @@ public class PlayerMovement : MonoBehaviour
 
             // Check artifact interactions.
             SpaceReached?.Invoke(this, isFinalStep);
-
-            // Check for any type of special space.
-            SpecialSpace specialSpace =
-                spaces[currentSpace].GetComponent<SpecialSpace>();
-
+            
             int remainingMoves = steps - i - 1;
+            int encounteredSpace = currentSpace;
 
-            if (specialSpace != null &&
-                specialSpace.CanActivate(remainingMoves))
+            // Retrieve all special effects on this space.
+            SpecialSpace[] specialSpaces =
+                spaces[currentSpace].GetComponents<SpecialSpace>();
+
+            // Higher priority effects activate first.
+            Array.Sort(specialSpaces, (a, b) =>
+                b.ActivationPriority.CompareTo(a.ActivationPriority)
+            );
+
+            foreach (SpecialSpace specialSpace in specialSpaces)
             {
-                yield return specialSpace.Activate(
-                    this,
-                    remainingMoves
-                );
+                if (specialSpace != null &&
+                    specialSpace.isActiveAndEnabled &&
+                    specialSpace.CanActivate(remainingMoves))
+                {
+                    yield return specialSpace.Activate(
+                        this,
+                        remainingMoves
+                    );
+                }
+
+                // Stop processing effects from the original space
+                // if the player has teleported somewhere else.
+                if (currentSpace != encounteredSpace)
+                {
+                    break;
+                }
             }
+
         }
 
         isMoving = false;
+    }
+
+    public void ReverseMovement(int remainingMoves)
+    {
+        if (remainingMoves > 0)
+        {
+            // Reverse the current movement direction.
+            movementDirection *= -1;
+
+            Debug.Log(gameObject.name +
+                    " reversed their movement direction!");
+
+            Debug.Log(gameObject.name + " has " +
+                    remainingMoves + " moves remaining.");
+        }
+        else
+        {
+            // No moves left, so reverse the next turn instead.
+            reverseNextTurn = true;
+
+            Debug.Log(gameObject.name +
+                    " will move backwards on their next turn!");
+        }
     }
 
     public void TeleportTo(int destination,

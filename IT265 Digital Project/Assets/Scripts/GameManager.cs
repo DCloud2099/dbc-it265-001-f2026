@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
 {
     public PlayerMovement[] players;
     public ArtifactManager artifactManager;
+    public CoinUseUI coinUseUI;
 
     private int currentPlayer = 0;
     private int currentRound = 1;
@@ -14,6 +15,7 @@ public class GameManager : MonoBehaviour
     private bool initialRollComplete = false;
 
     public int CurrentPlayer => currentPlayer;
+    public bool CanUseItems => initialRollComplete && !turnInProgress;
     public bool InitialRollComplete => initialRollComplete;
 
     void Start()
@@ -23,7 +25,8 @@ public class GameManager : MonoBehaviour
 
     public void RollDice()
     {
-        if (turnInProgress)
+        if (turnInProgress ||
+            (coinUseUI != null && coinUseUI.IsOpen))
         {
             return;
         }
