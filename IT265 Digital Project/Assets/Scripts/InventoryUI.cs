@@ -36,26 +36,50 @@ public class InventoryUI : MonoBehaviour
         ItemType item1 = inventory.GetItem(0);
         ItemType item2 = inventory.GetItem(1);
 
-        // Display the inventory contents.
+        // Display inventory contents.
         slot1Text.text =
             PlayerInventory.GetItemName(item1);
 
         slot2Text.text =
             PlayerInventory.GetItemName(item2);
 
-        // Check whether this player can currently use items.
+        // Check whether the player can use items.
         bool canUse =
             gameManager.CanUseItems &&
             gameManager.players[gameManager.CurrentPlayer]
                 == player &&
             !coinUseUI.IsOpen;
 
-        // Only coins are usable for now.
+        // Enable usable items.
         slot1Button.interactable =
-            canUse && item1 == ItemType.Coin;
+            canUse && CanUseItem(0);
 
         slot2Button.interactable =
-            canUse && item2 == ItemType.Coin;
+            canUse && CanUseItem(1);
+    }
+
+    bool CanUseItem(int slot)
+    {
+        ItemType item = inventory.GetItem(slot);
+
+        switch (item)
+        {
+            case ItemType.Coin:
+                return true;
+
+            case ItemType.Lasso:
+                return LassoItem.CanUse(
+                    inventory,
+                    slot,
+                    gameManager
+                );
+
+            case ItemType.FalseArtifact:
+                return false;
+
+            default:
+                return false;
+        }
     }
 
     public void UseSlot1()
@@ -83,7 +107,11 @@ public class InventoryUI : MonoBehaviour
                 break;
 
             case ItemType.Lasso:
-                // Functionality will be added later.
+                LassoItem.Use(
+                    inventory,
+                    slot,
+                    gameManager
+                );
                 break;
         }
     }

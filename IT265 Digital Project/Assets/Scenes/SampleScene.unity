@@ -467,7 +467,7 @@ MonoBehaviour:
   - {fileID: 1618552177}
   - {fileID: 1558958179}
   moveSpeed: 3
-  positionOffset: {x: 0, y: -0.5, z: 0}
+  positionOffset: {x: 0, y: -0.4, z: 0}
 --- !u!135 &132429552
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1366,7 +1366,7 @@ MonoBehaviour:
   - {fileID: 1618552177}
   - {fileID: 1558958179}
   moveSpeed: 3
-  positionOffset: {x: -0.5, y: 0, z: 0}
+  positionOffset: {x: -0.4, y: 0, z: 0}
 --- !u!135 &192240917
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2992,8 +2992,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -0.000015258789, y: -15}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -0.000015258789, y: -32.7}
+  m_SizeDelta: {x: 160, y: 54.551}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &607116714
 MonoBehaviour:
@@ -5797,8 +5797,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -15}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 0, y: -32.7}
+  m_SizeDelta: {x: 160, y: 54.551}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1150027500
 MonoBehaviour:
@@ -6436,7 +6436,7 @@ MonoBehaviour:
   - {fileID: 1618552177}
   - {fileID: 1558958179}
   moveSpeed: 3
-  positionOffset: {x: 0, y: 0.5, z: 0}
+  positionOffset: {x: 0, y: 0.4, z: 0}
 --- !u!114 &1220408676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8085,7 +8085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
   randomItem: 0
-  grantedItem: 1
+  grantedItem: 3
   replacementUI: {fileID: 2074668657}
 --- !u!1 &1631655427
 GameObject:
@@ -8874,7 +8874,7 @@ MonoBehaviour:
   - {fileID: 1618552177}
   - {fileID: 1558958179}
   moveSpeed: 3
-  positionOffset: {x: 0.5, y: 0, z: 0}
+  positionOffset: {x: 0.4, y: 0, z: 0}
 --- !u!135 &1742250854
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -9726,7 +9726,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0.0000333786, y: 0}
-  m_SizeDelta: {x: 160, y: 30}
+  m_SizeDelta: {x: 173.777, y: 43.207}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1882030727
 MonoBehaviour:
@@ -10100,7 +10100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
   randomItem: 0
-  grantedItem: 1
+  grantedItem: 3
   replacementUI: {fileID: 2074668657}
 --- !u!1 &1937393610
 GameObject:
@@ -10508,7 +10508,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
   randomItem: 0
-  grantedItem: 1
+  grantedItem: 3
   replacementUI: {fileID: 2074668657}
 --- !u!1 &2074668656
 GameObject:

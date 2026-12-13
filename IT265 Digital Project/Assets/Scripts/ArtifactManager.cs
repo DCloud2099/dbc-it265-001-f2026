@@ -105,6 +105,26 @@ public class ArtifactManager : MonoBehaviour
             currentOwner.transform.position + carriedOffset;
     }
 
+    public bool CanStealArtifact(PlayerMovement player)
+    {
+        return artifactPlaced &&
+            player != null &&
+            currentOwner != null &&
+            currentOwner != player;
+    }
+
+    public bool TryStealArtifact(PlayerMovement player)
+    {
+        if (!CanStealArtifact(player))
+        {
+            return false;
+        }
+
+        TransferArtifact(player);
+
+        return true;
+    }
+
     public void AwardRoundPoint()
     {
         if (currentOwner == null)
