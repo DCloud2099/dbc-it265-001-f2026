@@ -14,21 +14,60 @@ public class GameManager : MonoBehaviour
     private bool turnInProgress = false;
     private bool initialRollComplete = false;
 
+    private bool gameSetupComplete = false;
+    private int winningScore = 10;
+
+    public bool GameSetupComplete => gameSetupComplete;
+    public int WinningScore => winningScore;
+
     public int CurrentPlayer => currentPlayer;
     public bool CanUseItems =>
+        !gameOver &&
+        gameSetupComplete &&
         initialRollComplete &&
         !turnInProgress &&
         !players[currentPlayer].SkipNextTurn;
+
     public bool InitialRollComplete => initialRollComplete;
+
+    private bool gameOver = false;
+
+    public bool GameOver => gameOver;
 
     void Start()
     {
-        Debug.Log("Roll the dice to determine the artifact's location!");
+        Debug.Log("Select the number of points required to win!");
+    }
+
+    public void StartGame(int selectedScore)
+    {
+        // Prevent the settings from changing
+        // after the game has started.
+        if (gameSetupComplete)
+        {
+            return;
+        }
+
+        // Ensure the winning score is between 10 and 15.
+        winningScore = Mathf.Clamp(selectedScore, 10, 15);
+
+        gameSetupComplete = true;
+
+        Debug.Log("Game setup complete!");
+
+        Debug.Log(winningScore +
+                " points are required to win!");
+
+        Debug.Log(
+            "Roll the dice to determine the artifact's location!"
+        );
     }
 
     public void RollDice()
     {
-        if (turnInProgress ||
+        if (gameOver ||
+            !gameSetupComplete ||
+            turnInProgress ||
             (coinUseUI != null && coinUseUI.IsOpen))
         {
             return;
@@ -135,6 +174,35 @@ public class GameManager : MonoBehaviour
             // Pass the turn to the next player.
             AdvanceTurn();
         }
+    }
+
+    void CheckWinner()
+    {
+        if (!gameSetupComplete || gameOver)
+        {
+            return;
+        }
+
+        foreach (PlayerMovement player in players)
+        {
+            if (player.Score >= winningScore)
+            {
+                gameOver = true;
+
+                Debug.Log("GAME OVER!");
+
+                Debug.Log(player.gameObject.name +
+                        " wins with " +
+                        player.Score + " points!");
+
+                return;
+            }
+        }
+    }
+
+    void Update()
+    {
+        CheckWinner();
     }
 
     [ContextMenu("Roll Dice")]
