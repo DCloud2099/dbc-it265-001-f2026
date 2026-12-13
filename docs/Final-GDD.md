@@ -64,34 +64,36 @@ including whatever switches and buttons, are used, interacting with objects, and
 > The main action of the player is to roll the dice, so that their player piece can move along the board. Another action they have is to use their items. Items can only be used at the beginning of their turn. They can also agree or disagree to replacing an item in their inventory if it is full and they pass an item space. They also have the ability to do the same if they pass over a teleport space and it prompts them if they want to teleport or not. 
 
 #### Combat
-
 If there is combat or even conflict, how is this specifically modeled?
+> Confrontation and conflict between players is handled in 2 different ways: stealing the artifact from a player, or using an item. Stealing the artifact happens passively when a player passes by the one holding it. Items can be used at the beginning of a player's turn only, and offer three choices. Using a lasso steals the artifact from the player who's holding it from anywhere on the board regardless of position. Coins can either be used to gain a point even without the artifact or as a trap, which sends the player who lands on or passes it in the opposite direction. False artifacts, when picked up any player, will skip that player's move in the next turn. 
 
 #### Economy
-
 What is the economy of the game? How does it work?
+> Economy comes in the form of 2 things: points gained and items. Points are gained passively at the end of ever turn to the player who is holding the artifact. If a player moves and steals the artifact from the one holding it before the turn ends, then they are awarded the point instead. Items on the other hand are granted when a player passes by or lands on an item space, and grants one of the three items. If they have a full inventory already, then they are granted the option of whether or not they want to replace an item they have. In terms of points, players can use coins to either place a trap or gain a point, so items connect to gaining points as well. 
 
 #### Screen Flow
-
 A graphical description of how each screen is related to every other and a description of the purpose of each screen.
+> The game itself consists of 4 core elements: the board itself, each player menu, the event log, and the roll dice button. A player's menu will update as the game goes on, displaying items in their inventory, point total, and whether or not it is their turn. This can also be tracked by looking at the event log, which records all the actions taken during every turn. 
 
 ### Game Options
-
 What are the options and how do they affect gameplay and mechanics?
+> The first option presents itself when starting the game, which is how many points the players would like to be the goal in order to win the game. More options come later while playing the game. Players will have the option before they move to either use an item or roll the dice. More options present themselves depending on if you use the Coin item. Using a coin item either allows you to gain a point or place a trap on the space before you move. Landing on an item space with a full inventory gives you the option to either replace an item you currently have or decline and move on. Teleportation spaces offer you to teleport to the specified location or continue on the established path of the board.
 
 Replaying and Saving.
-
 ### Replay and Savings
+> The game will have a pause and restart button at the top if play would like to be halted for any reason. The restart button will be if a player or players will want to restart the game from the beginning. Ideally, it will bring the player back to the title page, ask them again how many points the players would like for the win requirement, and the game will start again.
 
 ### Cheats and Easter Eggs
+> Ideally there'd be no way to cheat in the game, just have the game be mildly inconveniencing. Since the game is already fairly simple, there is no reason for there to be any kind of cheat in order to advance the game. As for Easter Eggs, I may try to include an easter egg or two about its inspirations, like Mario Party or Monopoly. Or the theming as an easter egg, like Lara Croft or Indiana Jones.
 
 ## The Story, Setting, and Character
 
 ### Story and Narrative
-
 Includes back story, plot elements, game progression, and cut scenes.  Cut scenes descriptions include the actors, the setting, and the storyboard or script.
+> The game itself has no cutscenes or overarching plot, though it does have a setting. All the players are treasure hunters, searching an ancient temple (the board itself) and looking for a n artifact. They are all competing with each other to see who can escape the temple with the artifact. Each turn ending with a player in possession of the artifact is them growing closer to escaping the temple. 
 
 ### Game World
+> 
 
 #### General look and feel of the World
 
