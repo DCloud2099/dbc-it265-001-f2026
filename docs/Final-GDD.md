@@ -42,25 +42,26 @@ What are the objectives of the game?
 
 #### Play Flow
 How does the game flow for the game player?
-> 
+> The flow of play is simple, yet thought-provoking (if only slightly). The concept is simple: get the artifact and hold it for as long as you can. But there is challenge there. You have to think about how far the other players are from you, since just passing you is what's required to take the artifact. Is there move before or after you? Are they close to a teleport space near you? Do they have the item that can steal it from you even if they are far away? The different spaces, items, and turn order have an impact on your thought process while playing the game. 
 
 ### Mechanics
-
 What are the rules to the game, both implicit and explicit.  This is the model of the universe that the game works under.  Think of it as a simulation of a world, how do all the pieces interact?  This actually can be a very large section.
+> There are 4 players in total, all of which have the same set of rules. They can only move when it is their turn, and when it is they move using a dice roll. The dice rolls from 1-6 inclusive, and when all players have moved a turn ends. The player holding the artifact by the end of the turn earns a point. If a player earns three points consecutively then they drop the artifact to allow other players to earn points as well. Each player has an inventory of 2 slots total. If they land on an item space with a full inventory, they are given the chance to either replace one of their existing items or decline it. All players must adhere to the rules imposed by special spaces, whether they are land-on only or pass-through spaces. The player who reaches the required amount of points first wins. 
 
 #### Physics
-
 How does the physical universe work?
+> Physics in the game is simplistic. Players are static, and only move when they roll the dice, and only move up, down, left, or right depending on where they are on the board. The artifact hovers over a space, then over a player when it is picked up, then dropped back down to hover over a space if it is dropped. The same goes for two of the available items: coins and false artifacts. If either are placed onto a board space, then they hover over that space and disappear if they are passed over by a player.
 
 #### Movement
+> A player's movement is controlled by a dice roll. Once a player rolls a dice, then they move clockwise along the board that many spaces. If they land on a teleport space, then they immediately jump to the specified area. If they run into a coin trap space (laid out by another player), then they move backwards instead. If they run into a false artifact space, then they are held still unable to move in their next turn. 
 
 #### Objects
-
 How to pick them up and move them?
+> There are 3 types of items that can be acquired during play: a coin, a lasso, and a false artifact. Only 2 of the 3 can be placed down, the coin and the false artifact. When it is a player's turn, they have the opportunity to use their items before they roll. If they decide to use a false artifact or a coin, then it is placed on the space they are currently on before they move. The objects disappear when they are passed over by another player. 
 
 #### Actions
-
 including whatever switches and buttons, are used, interacting with objects, and what means of communication are used.
+> The main action of the player is to roll the dice, so that their player piece can move along the board. Another action they have is to use their items. Items can only be used at the beginning of their turn. They can also agree or disagree to replacing an item in their inventory if it is full and they pass an item space. They also have the ability to do the same if they pass over a teleport space and it prompts them if they want to teleport or not. 
 
 #### Combat
 
