@@ -96,6 +96,7 @@ Includes back story, plot elements, game progression, and cut scenes.  Cut scene
 > The game world is comprised of a temple-themed board, with the object of interest being an artifact that players will have to race to and hold in order to win. The board is in a cross shape, with normal spaces and special spaces that offer items and other effects. Some spaces detract a point from you while others instead move you forward a number of spaces. Those spaces in particular only trigger if you land on them, not just pass them. In contrast, item and teleportation spaces both activate if you either pass or land on them. If a player passes by the player holding the artifact, then the player holding the artifact must give up the artifact to them. 
 
 #### General look and feel of the World
+> The board and spaces will blend in with each other, though the spaces will maintain a darker shade as to be separately visible from the board itself for clarity's sake. The same will go for the special spaces to be implemented. They will share the same temple design, but with different shading to signify their special space identity. Their brighter shades will offer emphasis on them, which will signify to the player that each have a separate effect.
 
 #### Areas
 Including the general description and physical characteristics as well as how it relates to the rest of the world (what levels use it, how it connects to other areas).
