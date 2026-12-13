@@ -12,6 +12,12 @@ public class InventoryUI : MonoBehaviour
     [Header("Item UI Reference")]
     public CoinUseUI coinUseUI;
 
+    [Header("False Artifact Settings")]
+    public GameObject falseArtifactPrefab;
+
+    public Vector3 falseArtifactOffset =
+        new Vector3(0f, 0.3f, 0f);
+
     [Header("UI References")]
     public TMP_Text slot1Text;
     public TMP_Text slot2Text;
@@ -75,8 +81,11 @@ public class InventoryUI : MonoBehaviour
                 );
 
             case ItemType.FalseArtifact:
-                return false;
-
+                return FalseArtifactItem.CanUse(
+                    inventory,
+                    slot,
+                    gameManager
+                );
             default:
                 return false;
         }
@@ -103,7 +112,13 @@ public class InventoryUI : MonoBehaviour
                 break;
 
             case ItemType.FalseArtifact:
-                // Functionality will be added later.
+                FalseArtifactItem.Use(
+                    inventory,
+                    slot,
+                    gameManager,
+                    falseArtifactPrefab,
+                    falseArtifactOffset
+                );
                 break;
 
             case ItemType.Lasso:

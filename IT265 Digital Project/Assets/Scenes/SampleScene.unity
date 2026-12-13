@@ -124,6 +124,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 967620995363723500, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
   m_PrefabInstance: {fileID: 4712909215079852467}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &88393265 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 312538324194039971, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+  m_PrefabInstance: {fileID: 4712909215079852467}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &91300791
 GameObject:
   m_ObjectHideFlags: 0
@@ -799,6 +804,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2125940249420911494, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
   m_PrefabInstance: {fileID: 4712909215079852467}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &157767543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88393265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74126396182a3f14aa1168160a59fe3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdvanceSpace
+  onlyOnLanding: 1
+  additionalMoves: 2
 --- !u!1 &161874041
 GameObject:
   m_ObjectHideFlags: 0
@@ -2006,6 +2025,8 @@ MonoBehaviour:
   inventory: {fileID: 192240921}
   gameManager: {fileID: 1649648664}
   coinUseUI: {fileID: 1479122625}
+  falseArtifactPrefab: {fileID: 9201590976509597451, guid: 589ba3e8c6c2b4b40b25641e1893a4d2, type: 3}
+  falseArtifactOffset: {x: 0, y: 0, z: -0.3}
   slot1Text: {fileID: 692704071}
   slot2Text: {fileID: 1840122459}
   slot1Button: {fileID: 1851378149}
@@ -2814,6 +2835,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1732062504640065571, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
   m_PrefabInstance: {fileID: 4712909215079852467}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &538636820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7666627046427553210, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+  m_PrefabInstance: {fileID: 4712909215079852467}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &556249305 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3835335876847788059, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
@@ -2937,6 +2963,8 @@ MonoBehaviour:
   inventory: {fileID: 132429556}
   gameManager: {fileID: 1649648664}
   coinUseUI: {fileID: 1479122625}
+  falseArtifactPrefab: {fileID: 9201590976509597451, guid: 589ba3e8c6c2b4b40b25641e1893a4d2, type: 3}
+  falseArtifactOffset: {x: 0, y: 0, z: -0.3}
   slot1Text: {fileID: 1246457601}
   slot2Text: {fileID: 201586780}
   slot1Button: {fileID: 628804056}
@@ -5112,7 +5140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
-  randomItem: 0
+  randomItem: 1
   grantedItem: 1
   replacementUI: {fileID: 2074668657}
 --- !u!4 &973140080 stripped
@@ -5761,6 +5789,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1090925078}
   m_CullTransparentMesh: 1
+--- !u!1 &1140554507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4722701240086878620, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+  m_PrefabInstance: {fileID: 4712909215079852467}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1140554511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1140554507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74126396182a3f14aa1168160a59fe3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdvanceSpace
+  onlyOnLanding: 1
+  additionalMoves: 4
 --- !u!1 &1150027498
 GameObject:
   m_ObjectHideFlags: 0
@@ -7640,6 +7687,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9002506469958259314, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
   m_PrefabInstance: {fileID: 4712909215079852467}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1511477548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538636820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74126396182a3f14aa1168160a59fe3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdvanceSpace
+  onlyOnLanding: 1
+  additionalMoves: 3
 --- !u!1 &1556137023
 GameObject:
   m_ObjectHideFlags: 0
@@ -8084,7 +8145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
-  randomItem: 0
+  randomItem: 1
   grantedItem: 3
   replacementUI: {fileID: 2074668657}
 --- !u!1 &1631655427
@@ -8195,6 +8256,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1631655427}
   m_CullTransparentMesh: 1
+--- !u!1 &1642884430 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 302219003331733168, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+  m_PrefabInstance: {fileID: 4712909215079852467}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1642884434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642884430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74126396182a3f14aa1168160a59fe3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdvanceSpace
+  onlyOnLanding: 1
+  additionalMoves: 5
 --- !u!4 &1648627050 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1141711971892530094, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
@@ -8670,6 +8750,8 @@ MonoBehaviour:
   inventory: {fileID: 1742250858}
   gameManager: {fileID: 1649648664}
   coinUseUI: {fileID: 1479122625}
+  falseArtifactPrefab: {fileID: 9201590976509597451, guid: 589ba3e8c6c2b4b40b25641e1893a4d2, type: 3}
+  falseArtifactOffset: {x: 0, y: 0, z: -0.3}
   slot1Text: {fileID: 409740465}
   slot2Text: {fileID: 1941502643}
   slot1Button: {fileID: 953872518}
@@ -9940,6 +10022,8 @@ MonoBehaviour:
   inventory: {fileID: 1220408676}
   gameManager: {fileID: 1649648664}
   coinUseUI: {fileID: 1479122625}
+  falseArtifactPrefab: {fileID: 9201590976509597451, guid: 589ba3e8c6c2b4b40b25641e1893a4d2, type: 3}
+  falseArtifactOffset: {x: 0, y: 0, z: -0.3}
   slot1Text: {fileID: 1333655163}
   slot2Text: {fileID: 916993035}
   slot1Button: {fileID: 1010475567}
@@ -10099,8 +10183,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
-  randomItem: 0
-  grantedItem: 3
+  randomItem: 1
+  grantedItem: 2
   replacementUI: {fileID: 2074668657}
 --- !u!1 &1937393610
 GameObject:
@@ -10507,7 +10591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpace
   onlyOnLanding: 0
-  randomItem: 0
+  randomItem: 1
   grantedItem: 3
   replacementUI: {fileID: 2074668657}
 --- !u!1 &2074668656
@@ -10779,6 +10863,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 195310e92d64e4d47bc72454fe912611, type: 2}
+    - target: {fileID: 4957410370954846110, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 281cea9d59d78e149b6ec53a67dc133f, type: 2}
     - target: {fileID: 6235704582001037213, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       propertyPath: m_LayerOverridePriority
       value: 10
@@ -10795,6 +10883,10 @@ PrefabInstance:
       propertyPath: destinationSpace
       value: 18
       objectReference: {fileID: 0}
+    - target: {fileID: 7613058820215375830, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 281cea9d59d78e149b6ec53a67dc133f, type: 2}
     - target: {fileID: 7810734227425526571, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -10835,6 +10927,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 7965546494572769935, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 281cea9d59d78e149b6ec53a67dc133f, type: 2}
+    - target: {fileID: 8787136518049803968, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 281cea9d59d78e149b6ec53a67dc133f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10860,15 +10960,27 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7084533655684238485, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1670993596}
+    - targetCorrespondingSourceObject: {fileID: 302219003331733168, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1642884434}
     - targetCorrespondingSourceObject: {fileID: 6051621013184559521, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2110411340}
+    - targetCorrespondingSourceObject: {fileID: 4722701240086878620, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1140554511}
     - targetCorrespondingSourceObject: {fileID: 6906749994151245274, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2103367051}
+    - targetCorrespondingSourceObject: {fileID: 312538324194039971, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 157767543}
     - targetCorrespondingSourceObject: {fileID: 4808930304836141364, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1024080354}
+    - targetCorrespondingSourceObject: {fileID: 7666627046427553210, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1511477548}
     - targetCorrespondingSourceObject: {fileID: 277511850543842144, guid: 4f809458f494b944eb1887fd7690fac4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1918275823}

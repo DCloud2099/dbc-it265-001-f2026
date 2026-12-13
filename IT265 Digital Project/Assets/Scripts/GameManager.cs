@@ -15,7 +15,10 @@ public class GameManager : MonoBehaviour
     private bool initialRollComplete = false;
 
     public int CurrentPlayer => currentPlayer;
-    public bool CanUseItems => initialRollComplete && !turnInProgress;
+    public bool CanUseItems =>
+        initialRollComplete &&
+        !turnInProgress &&
+        !players[currentPlayer].SkipNextTurn;
     public bool InitialRollComplete => initialRollComplete;
 
     void Start()
@@ -51,51 +54,87 @@ public class GameManager : MonoBehaviour
         // All subsequent rolls are normal player turns.
         StartCoroutine(PlayTurn());
     }
-
+    
     IEnumerator PlayTurn()
     {
         turnInProgress = true;
 
         int diceRoll = Random.Range(1, 7);
 
-        Debug.Log("Player " + (currentPlayer + 1)
-                  + " rolled a " + diceRoll);
+        Debug.Log("Player " + (currentPlayer + 1) +
+                " rolled a " + diceRoll);
 
-        PlayerMovement activePlayer = players[currentPlayer];
+        PlayerMovement activePlayer =
+            players[currentPlayer];
 
-        // Connect the artifact checking event.
-        activePlayer.SpaceReached += artifactManager.CheckArtifact;
+        // Connect artifact checking.
+        activePlayer.SpaceReached +=
+            artifactManager.CheckArtifact;
 
         // Move the active player.
         activePlayer.MovePlayer(diceRoll);
 
-        // Wait for movement to finish.
+        // Wait for movement and special-space
+        // interactions to finish.
         yield return new WaitUntil(
             () => !activePlayer.IsMoving
         );
 
-        // Disconnect the artifact checking event.
-        activePlayer.SpaceReached -= artifactManager.CheckArtifact;
+        // Disconnect artifact checking.
+        activePlayer.SpaceReached -=
+            artifactManager.CheckArtifact;
 
         // Advance to the next player.
-        currentPlayer = (currentPlayer + 1) % players.Length;
+        AdvanceTurn();
 
-        // Check whether the round has ended.
+        // Automatically skip any penalized players.
+        ProcessSkippedTurns();
+
+        Debug.Log("Player " + (currentPlayer + 1) +
+                "'s turn!");
+
+        turnInProgress = false;
+    }
+
+    void AdvanceTurn()
+    {
+        // Advance to the next player.
+        currentPlayer =
+            (currentPlayer + 1) % players.Length;
+
+        // Check whether a complete round has ended.
         if (currentPlayer == 0)
         {
-            Debug.Log("Round " + currentRound + " has ended!");
+            Debug.Log("Round " + currentRound +
+                    " has ended!");
 
             artifactManager.AwardRoundPoint();
 
             currentRound++;
 
-            Debug.Log("Round " + currentRound + " has started!");
+            Debug.Log("Round " + currentRound +
+                    " has started!");
         }
+    }
 
-        Debug.Log("Player " + (currentPlayer + 1)
-                  + "'s turn!");
+    void ProcessSkippedTurns()
+    {
+        // Continue until a player who can take
+        // their turn is reached.
+        while (players[currentPlayer].SkipNextTurn)
+        {
+            PlayerMovement skippedPlayer =
+                players[currentPlayer];
 
-        turnInProgress = false;
+            Debug.Log(skippedPlayer.gameObject.name +
+                    " cannot move or use items this turn!");
+
+            // Remove the penalty.
+            skippedPlayer.ConsumeSkipTurn();
+
+            // Pass the turn to the next player.
+            AdvanceTurn();
+        }
     }
 
     [ContextMenu("Roll Dice")]

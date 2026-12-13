@@ -21,6 +21,13 @@ public class PlayerMovement : MonoBehaviour
     private int movementDirection = 1; // 1 for forward, -1 for backward
     private bool reverseNextTurn = false;
 
+    private int remainingMoves = 0;
+    public int RemainingMoves => remainingMoves;
+
+    private bool skipNextTurn = false;
+
+    public bool SkipNextTurn => skipNextTurn;
+
     public int Score { get; private set; } = 0;
 
     public event Action<PlayerMovement, bool> SpaceReached;
@@ -37,12 +44,15 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(MoveSteps(steps));
         }
     }
-
+    
     IEnumerator MoveSteps(int steps)
     {
         isMoving = true;
 
-        // Determine the starting movement direction.
+        // Store the number of moves from the dice roll.
+        remainingMoves = steps;
+
+        // Determine the initial movement direction.
         movementDirection = reverseNextTurn ? -1 : 1;
 
         if (reverseNextTurn)
@@ -51,19 +61,19 @@ public class PlayerMovement : MonoBehaviour
                     " is moving backwards this turn!");
         }
 
-        // Consume the saved reversal effect.
         reverseNextTurn = false;
 
-        for (int i = 0; i < steps; i++)
+        // Continue while the player has moves remaining.
+        while (remainingMoves > 0)
         {
             int nextSpace =
-                (currentSpace + movementDirection + spaces.Length)
-                % spaces.Length;
+                (currentSpace + movementDirection +
+                spaces.Length) % spaces.Length;
 
             Vector3 targetPosition =
                 GetSpacePosition(nextSpace);
 
-            // Move smoothly to the next space.
+            // Smoothly move to the next space.
             while (Vector3.Distance(transform.position,
                                     targetPosition) > 0.001f)
             {
@@ -77,24 +87,28 @@ public class PlayerMovement : MonoBehaviour
             }
 
             transform.position = targetPosition;
-
             currentSpace = nextSpace;
 
-            bool isFinalStep = (i == steps - 1);
+            // Consume one move.
+            remainingMoves--;
+
+            bool isFinalStep = remainingMoves == 0;
 
             // Check artifact interactions.
             SpaceReached?.Invoke(this, isFinalStep);
-            
-            int remainingMoves = steps - i - 1;
+
             int encounteredSpace = currentSpace;
 
-            // Retrieve all special effects on this space.
+            // Retrieve all special-space components.
             SpecialSpace[] specialSpaces =
-                spaces[currentSpace].GetComponents<SpecialSpace>();
+                spaces[currentSpace]
+                .GetComponents<SpecialSpace>();
 
             // Higher priority effects activate first.
             Array.Sort(specialSpaces, (a, b) =>
-                b.ActivationPriority.CompareTo(a.ActivationPriority)
+                b.ActivationPriority.CompareTo(
+                    a.ActivationPriority
+                )
             );
 
             foreach (SpecialSpace specialSpace in specialSpaces)
@@ -109,17 +123,38 @@ public class PlayerMovement : MonoBehaviour
                     );
                 }
 
-                // Stop processing effects from the original space
-                // if the player has teleported somewhere else.
+                // Stop activating effects from the original
+                // space if the player teleported elsewhere.
                 if (currentSpace != encounteredSpace)
                 {
                     break;
                 }
             }
-
         }
 
         isMoving = false;
+    }
+
+
+    public void AddMoves(int amount, bool forceForward = false)
+    {
+        if (!isMoving || amount <= 0)
+        {
+            return;
+        }
+
+        // Grant additional movement.
+        remainingMoves += amount;
+
+        // Force clockwise movement if requested.
+        if (forceForward)
+        {
+            movementDirection = 1;
+        }
+
+        Debug.Log(gameObject.name +
+                " gained " + amount +
+                " additional move(s)!");
     }
 
     public void ReverseMovement(int remainingMoves)
@@ -143,6 +178,22 @@ public class PlayerMovement : MonoBehaviour
             Debug.Log(gameObject.name +
                     " will move backwards on their next turn!");
         }
+    }
+
+    public void SetSkipNextTurn()
+    {
+        skipNextTurn = true;
+
+        Debug.Log(gameObject.name +
+                " will skip their next turn!");
+    }
+
+    public void ConsumeSkipTurn()
+    {
+        skipNextTurn = false;
+
+        Debug.Log(gameObject.name +
+                "'s turn has been skipped!");
     }
 
     public void TeleportTo(int destination,
