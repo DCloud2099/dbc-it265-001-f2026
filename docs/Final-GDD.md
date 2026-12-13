@@ -93,62 +93,68 @@ Includes back story, plot elements, game progression, and cut scenes.  Cut scene
 > The game itself has no cutscenes or overarching plot, though it does have a setting. All the players are treasure hunters, searching an ancient temple (the board itself) and looking for a n artifact. They are all competing with each other to see who can escape the temple with the artifact. Each turn ending with a player in possession of the artifact is them growing closer to escaping the temple. 
 
 ### Game World
-> 
+> The game world is comprised of a temple-themed board, with the object of interest being an artifact that players will have to race to and hold in order to win. The board is in a cross shape, with normal spaces and special spaces that offer items and other effects. Some spaces detract a point from you while others instead move you forward a number of spaces. Those spaces in particular only trigger if you land on them, not just pass them. In contrast, item and teleportation spaces both activate if you either pass or land on them. If a player passes by the player holding the artifact, then the player holding the artifact must give up the artifact to them. 
 
 #### General look and feel of the World
 
 #### Areas
-
-including the general description and physical characteristics as well as how it relates to the rest of the world (what levels use it, how it connects to other areas).
+Including the general description and physical characteristics as well as how it relates to the rest of the world (what levels use it, how it connects to other areas).
+> The entire game is contained in one area, that being the board that the game is played on. There are no other places the game takes place in, though there are spaces on the board that cause special effects to occur, as was outlined in previous sections.
 
 ### Characters
-
 Each character should include the back story, personality, appearance, animations, abilities, relevance to the story and relationship to other characters.
+> Each player in the game is functionally the same, the only differences being their color and the turn in which they move. All have the same back story as well: they are all treasure hunters traversing the ancient temple board in order to reach the artifact first and escape with it, while avoiding each other. In terms of what each player can do, also functionally the same. They can roll the dice and move, as well as use the items in their inventory. 
 
 ## Levels
-
 ### Playing Levels
-
 Each level should include a synopsis, the required introductory material (and how it is provided), the objectives, and the details of what happens in the level.  Depending on the game, this may include the physical description of the map, the critical path that the player needs to take, and what encounters are important or incidental.
+> As a board game, it doesn't have any other levels besides the working board. As stated previously, it is in the shape of a cross with spaces along the edges of it. Some spaces have no effect, while others provide either benefits or hinderances. Players move clockwise along the path of the board, and move counterclockwise if moving over a specific item trap. 
 
 ### Training level
+> The game doesn't have a training level, and instructions are provided outside the game. Otherwise, if a player wanted to they can learn how to play on their own as the game is simple at its core. 
 
 ## Interface
 
 ### Visual System
-
 If you have a HUD, what is on it?  What menus are you displaying? What is the camera model?
+> There are 3 elements to the HUD/UI of the game: the player menus, the event log, and the roll dice button. The roll dice button is self explanatory. The event log records all actions taken during the session. This includes what number a player rolls, when they score/lose a point, when they pick up, use, or replace an item, when they teleport, or when move forward a number of steps. Each player has their own menu, located at each corner of the screen. When it is a player's turn, it lights up the same color as the player. 
 
 ### Control System
-
 How does the game player control the game?   What are the specific commands?
+> All commands in the game are handled by button presses. A player will press the dice roll button, which then moves the player forward that many times. If a player passes by a teleport space, they either choose "yes" or "no" if they want to teleport. If they want to use an item, they press the button on their player menu to use it. If they want to replace an item in their inventory, they have the option to choose which item or decline it. 
 
 ### Audio, Music, Sound Effects
+> Typically board games don't require any music or sounds. Any sounds that are included are usually very tactile: cards being flipped, dice being rolled, maybe a victory jingle for when a player wins the game. 
 
 ### Help System
+> The game itself is simple enough that players can learn how to play without any assistance. Otherwise, I would like to include a small icon somewhere on the screen that offers the player some guidance on what each special space or item can do. 
 
 ## Artificial Intelligence
 
 ### Opponent and Enemy AI
-
 The active opponent that plays against the game player and therefore requires strategic decision making.
+> The game is meant to be played by 4 players, so there is no need for an AI enemy in it. If a would want to play on their own, they can act as the other players as well. However, I may want to implement an AI to act as other players so a player can play on their own.
 
 ### Non-combat and Friendly Characters
+> All other players are your opponents in the game, so there are no friendly characters (unless two players decide to work together in order for one of them to win the game). As such, is no chance for a non-combat or non-confrontation moment during the game. 
 
 ### Support AI
-
 Player and Collision Detection, Path-finding.
+> Each player is programmed to follow the path of the board, so there is no need for path finding. The same for collision detection, since there are no obstructions on the board spaces. 
 
 ## Technical
 
 ### Target Hardware
+> The game is developed to be a web-based game, so it should be played only on a web browser. 
 
 ### Development Hardware and Software (including game engine)
+> The game is developed on the Unity Engine in a 3D environment, using VS Code to edit code. It was developed on my laptop. 
 
 ### Network requirements
+> As a game that is to be played on a web browser (a link in Unity Play), it requires internet connection to play. 
 
 ## Game Art
-
 Key assets, how they are being developed.  Intended style.
+> The game was developed using only available assets in the 3D Unity Engine. 
 
 Source: [cs.unc.edu](http://wwwx.cs.unc.edu/Courses/comp585-s11/585GameDesignDocumentTemplate.docx)
