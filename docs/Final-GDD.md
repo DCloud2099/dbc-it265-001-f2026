@@ -159,3 +159,4 @@ Key assets, how they are being developed.  Intended style.
 > The game was developed using only available assets in the 3D Unity Engine. 
 
 Source: [cs.unc.edu](http://wwwx.cs.unc.edu/Courses/comp585-s11/585GameDesignDocumentTemplate.docx)
+Session Recording: https://youtu.be/eOcKPJXbcI8
